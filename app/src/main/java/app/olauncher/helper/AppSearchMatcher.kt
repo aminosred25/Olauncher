@@ -12,9 +12,9 @@ private val separatorsRegex = Regex("[-_+,.`'\\s\\p{Z}]")
  * "Café", and "googlemaps" matches "Google Maps".
  */
 fun appLabelMatches(appLabel: String, query: CharSequence): Boolean {
-    if (appLabel.contains(query.trim(), true)) return true
+    if (appLabel.startsWith(query.trim(), true)) return true
     val normalizedQuery = query.normalizeForSearch()
-    return normalizedQuery.isNotEmpty() && appLabel.normalizeForSearch().contains(normalizedQuery, true)
+    return normalizedQuery.isNotEmpty() && appLabel.normalizeForSearch().startsWith(normalizedQuery, true)
 }
 
 private fun CharSequence.normalizeForSearch(): String =

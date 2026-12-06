@@ -328,6 +328,11 @@ class AppDrawerFragment : BaseFragment() {
             }
             closeDrawer()
         }
+
+        binding.search.setOnLongClickListener {
+            findNavController().navigate(R.id.action_appListFragment_to_settingsFragment2)
+            true
+        }
     }
 
     private fun getRecyclerViewOnScrollListener(): RecyclerView.OnScrollListener {
